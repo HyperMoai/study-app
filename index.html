@@ -422,6 +422,8 @@ document.getElementById("pasteGo").onclick=()=>{ const t=document.getElementById
 // ---------- 同步 ----------
 const SK="studyTool.sync";
 let sync={}; try{ sync=JSON.parse(localStorage.getItem(SK)||"{}")||{}; }catch(e){ sync={}; }
+const DEFAULT_SYNC = null;
+if(!sync.url && DEFAULT_SYNC && DEFAULT_SYNC.url){ sync={url:DEFAULT_SYNC.url,token:DEFAULT_SYNC.token,pushedAt:0,since:0}; }
 const saveSync=()=>{ try{ localStorage.setItem(SK,JSON.stringify(sync)); }catch(e){} };
 (function fromHash(){ const m=location.hash.match(/^#sync=(.+)$/); if(!m) return;
   try{ const o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); if(o.url&&o.token){ sync.url=o.url; sync.token=o.token; sync.pushedAt=0; sync.since=0; saveSync(); } }catch(e){}
